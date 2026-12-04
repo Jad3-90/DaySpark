@@ -403,8 +403,194 @@ import 'dart:math';
   onPressed: getChallenge,
   child: const Text('Give Me a Challenge!'),
   ),
-  ],
-  ),
+  ],import 'dart:math';
+
+  class Activity {
+  final String title;
+  final String description;
+  final String mood;
+  final String cost;
+  final String location;
+  final String duration;
+  final String emoji;
+
+  Activity({
+  required this.title,
+  required this.description,
+  required this.mood,
+  required this.cost,
+  required this.location,
+  required this.duration,
+  required this.emoji,
+  });
+  }
+
+      final List<Activity> allActivities = [
+      // HAPPY
+      Activity(title: 'Go get ice cream', description: 'Treat yourself to something sweet.', mood: 'Happy', cost: 'Low Cost', location: 'Outdoors', duration: '20–30 min', emoji: '🍦'),
+      Activity(title: 'Make a happy playlist', description: 'Put together songs that lift your mood.', mood: 'Happy', cost: 'Free', location: 'Indoors', duration: '15–20 min', emoji: '🎵'),
+      Activity(title: 'Take aesthetic pictures', description: 'Capture things that make you smile.', mood: 'Happy', cost: 'Free', location: 'Outdoors', duration: '30 min', emoji: '📸'),
+      Activity(title: 'Have a picnic', description: 'Enjoy your favorite snacks outside.', mood: 'Happy', cost: 'Low Cost', location: 'Outdoors', duration: '45–60 min', emoji: '🧺'),
+      Activity(title: 'Call a friend', description: 'Catch up with someone you love.', mood: 'Happy', cost: 'Free', location: 'Anywhere', duration: '15–30 min', emoji: '📱'),
+      Activity(title: 'Try a new recipe', description: 'Make something delicious.', mood: 'Happy', cost: 'Low Cost', location: 'Indoors', duration: '30–45 min', emoji: '🍓'),
+
+      // TIRED
+      Activity(title: 'Take a power nap', description: 'Give your body a chance to recharge.', mood: 'Tired', cost: 'Free', location: 'Indoors', duration: '20 min', emoji: '😴'),
+      Activity(title: 'Listen to calming music', description: 'Relax with your favorite peaceful songs.', mood: 'Tired', cost: 'Free', location: 'Anywhere', duration: '15 min', emoji: '🎧'),
+      Activity(title: 'Make a warm drink', description: 'Prepare tea or another comforting drink.', mood: 'Tired', cost: 'Low Cost', location: 'Indoors', duration: '10 min', emoji: '☕'),
+      Activity(title: 'Do gentle stretching', description: 'Release tension with simple stretches.', mood: 'Tired', cost: 'Free', location: 'Indoors', duration: '10–15 min', emoji: '🧘'),
+      Activity(title: 'Read a few pages', description: 'Enjoy a book without rushing.', mood: 'Tired', cost: 'Free', location: 'Indoors', duration: '15–20 min', emoji: '📖'),
+      Activity(title: 'Sit outside', description: 'Get some fresh air and relax.', mood: 'Tired', cost: 'Free', location: 'Outdoors', duration: '10–20 min', emoji: '🌳'),
+
+      // BORED
+      Activity(title: 'Go for a walk', description: 'Explore somewhere you have never visited.', mood: 'Bored', cost: 'Free', location: 'Outdoors', duration: '30–60 min', emoji: '🚶'),
+      Activity(title: 'Visit a park', description: 'Spend time enjoying nature.', mood: 'Bored', cost: 'Free', location: 'Outdoors', duration: '30–60 min', emoji: '🌳'),
+      Activity(title: 'Try painting', description: 'Create something without worrying about perfection.', mood: 'Bored', cost: 'Low Cost', location: 'Indoors', duration: '30–45 min', emoji: '🎨'),
+      Activity(title: 'Learn a new dance', description: 'Follow a dance tutorial.', mood: 'Bored', cost: 'Free', location: 'Indoors', duration: '20–30 min', emoji: '💃'),
+      Activity(title: 'Explore a bookstore', description: 'Find a book that catches your attention.', mood: 'Bored', cost: 'Free', location: 'Outdoors', duration: '30 min', emoji: '📚'),
+      Activity(title: 'Make a vision board', description: 'Collect pictures of things you want to accomplish.', mood: 'Bored', cost: 'Free', location: 'Indoors', duration: '30–45 min', emoji: '✨'),
+
+      // STRESSED
+      Activity(title: 'Practice deep breathing', description: 'Slow down and focus on your breathing.', mood: 'Stressed', cost: 'Free', location: 'Anywhere', duration: '5–10 min', emoji: '🌿'),
+      Activity(title: 'Journal your thoughts', description: 'Write down whatever is on your mind.', mood: 'Stressed', cost: 'Free', location: 'Indoors', duration: '15 min', emoji: '📓'),
+      Activity(title: 'Take a relaxing bath', description: 'Give yourself some time to unwind.', mood: 'Stressed', cost: 'Low Cost', location: 'Indoors', duration: '20 min', emoji: '🛁'),
+      Activity(title: 'Take a quiet walk', description: 'Step away from distractions and enjoy nature.', mood: 'Stressed', cost: 'Free', location: 'Outdoors', duration: '20–30 min', emoji: '🌳'),
+      Activity(title: 'Do a digital detox', description: 'Put your phone away for a little while.', mood: 'Stressed', cost: 'Free', location: 'Anywhere', duration: '30 min', emoji: '📵'),
+      Activity(title: 'Color or doodle', description: 'Focus on something creative and relaxing.', mood: 'Stressed', cost: 'Free', location: 'Indoors', duration: '15–20 min', emoji: '🖍️'),
+
+      // ENERGETIC
+      Activity(title: 'Go for a bike ride', description: 'Explore your neighborhood on wheels.', mood: 'Energetic', cost: 'Free', location: 'Outdoors', duration: '30–45 min', emoji: '🚲'),
+      Activity(title: 'Try a workout', description: 'Move your body with a fun workout.', mood: 'Energetic', cost: 'Free', location: 'Indoors', duration: '20–30 min', emoji: '🏋️'),
+      Activity(title: 'Go dancing', description: 'Put on music and dance freely.', mood: 'Energetic', cost: 'Free', location: 'Indoors', duration: '20–30 min', emoji: '💃'),
+      Activity(title: 'Play a sport', description: 'Practice basketball, soccer, or another sport.', mood: 'Energetic', cost: 'Free', location: 'Outdoors', duration: '30–60 min', emoji: '⚽'),
+      Activity(title: 'Try a new fitness class', description: 'Learn a new way to stay active.', mood: 'Energetic', cost: 'Paid', location: 'Outdoors', duration: '45 min', emoji: '🔥'),
+      Activity(title: 'Clean and reorganize', description: 'Put your energy into refreshing your space.', mood: 'Energetic', cost: 'Free', location: 'Indoors', duration: '30–45 min', emoji: '🧹'),
+      ];
+
+  List<Activity> getFilteredActivities({
+  required String selectedMood,
+  required String selectedCost,
+  required String selectedLocation,
+  }) {
+  return allActivities.where((activity) {
+  final matchesMood = activity.mood == selectedMood;
+
+  final matchesCost = selectedCost == 'Any Cost' ||
+  activity.cost == selectedCost ||
+  (selectedCost == 'Low Cost' && activity.cost == 'Free');
+
+  final matchesLocation = selectedLocation == 'Anywhere' ||
+  activity.location == selectedLocation ||
+  activity.location == 'Anywhere';
+
+  return matchesMood && matchesCost && matchesLocation;
+  }).toList();
+  }
+
+      final Map<String, List<String>> moodChallenges = {
+    'Happy': [
+      '😊 Tell someone three things you appreciate about them.',
+      '📸 Take five pictures of things that make you happy.',
+      '🎵 Discover three new songs.',
+      '💌 Send someone a kind message.',
+      '🌸 Spend 15 minutes doing something you love.',
+      '✨ Write down five things you are grateful for.',
+      '🍓 Make yourself a fun snack.',
+      '💃 Dance to your favorite song.',
+    ],
+
+    'Tired': [
+      '😴 Take 20 minutes to rest without distractions.',
+      '💧 Drink a glass of water.',
+      '🧘 Do five minutes of gentle stretching.',
+      '📵 Stay off social media for 15 minutes.',
+      '📖 Read five pages of a book.',
+      '🌿 Spend five minutes getting fresh air.',
+      '🛏️ Make your bed and refresh your space.',
+      '🎧 Listen to one relaxing song.',
+    ],
+
+    'Bored': [
+      '🎨 Draw something without looking at a reference.',
+      '📸 Take ten creative pictures.',
+      '💃 Learn a new dance move.',
+      '📚 Read something new for 15 minutes.',
+      '🧩 Complete a puzzle or brain teaser.',
+      '🍳 Try making a new snack.',
+      '🌳 Explore a new place nearby.',
+      '✍️ Write a short story in ten minutes.',
+    ],
+
+    'Stressed': [
+      '🌬️ Practice slow breathing for five minutes.',
+      '📓 Write down three things on your mind.',
+      '🧹 Organize one small area of your room.',
+      '🕯️ Spend ten minutes in a peaceful environment.',
+      '🌳 Take a relaxing walk.',
+      '💗 Write down three positive things about yourself.',
+      '📵 Take a short break from your phone.',
+      '🎨 Spend ten minutes coloring or doodling.',
+    ],
+
+    'Energetic': [
+      '🏃 Try a new movement or exercise.',
+      '💃 Dance to three different songs.',
+      '🚲 Explore a new route.',
+      '🧹 Complete one cleaning task.',
+      '⚽ Practice a sport for 20 minutes.',
+      '🎯 Complete one task you have been postponing.',
+      '📚 Learn something new for 15 minutes.',
+      '✨ Create a list of five goals.',
+    ],
+  };
+
+      String getRandomChallenge(String selectedMood) {
+  final challenges = moodChallenges[selectedMood];
+
+  if (challenges == null || challenges.isEmpty) {
+  return '✨ Try something new today!';
+  }
+
+  return challenges[Random().nextInt(challenges.length)];
+  }
+
+  ),String selectedMood = 'Bored';
+    String selectedCost = 'Low Cost';
+    String selectedLocation = 'Outdoors';
+
+    List<Activity> recommendedActivities = [];
+
+    void findActivities() {
+    setState(() {
+    recommendedActivities = getFilteredActivities(
+    selectedMood: selectedMood,
+    selectedCost: selectedCost,
+    selectedLocation: selectedLocation,
+    );
+    });
+    }
+    ListView.builder(
+    itemCount: recommendedActivities.length,
+    itemBuilder: (context, index) {
+    final activity = recommendedActivities[index];
+
+    return Card(
+    child: ListTile(
+    leading: Text(
+    activity.emoji,
+    style: const TextStyle(fontSize: 25),
+    ),
+    title: Text(activity.title),
+    subtitle: Text(
+    '${activity.duration} • ${activity.cost} • ${activity.location}\n'
+    '${activity.description}',
+    ),
+    isThreeLine: true,
+    trailing: const Icon(Icons.arrow_forward),
+    ),
+    );
+    },
+    )
   ),
   ),
   );
